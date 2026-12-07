@@ -1,0 +1,871 @@
+/* базовые стили
+   все размеры в vw: макет 1240px = 100vw, сайт тянется вместе с окном */
+* {
+  box-sizing: border-box;
+}
+html {
+  overflow-x: hidden;
+  background-color: #93e2fa;
+}
+body {
+  font-family: "Kurale", serif;
+  color: #fffdf2;
+  overflow-x: hidden;
+}
+img {
+  display: block;
+}
+.stranica {
+  position: relative;
+  width: 100vw;
+  overflow: hidden;
+}
+section {
+  position: relative;
+  z-index: 1;
+}
+
+/* кружевные бортики по краям */
+.bortik {
+  position: absolute;
+  top: 8.952vw;
+  width: 5.806vw;
+  height: 277.581vw;
+  z-index: 40;
+  pointer-events: none;
+}
+.bortik_levo {
+  left: 0;
+}
+.bortik_pravo {
+  right: 0;
+}
+
+/* шапка-маркиза */
+.shapka {
+  display: flex;
+  height: 9.032vw;
+  background-color: #93e2fa;
+}
+.polosa {
+  display: block;
+  flex: 1;
+  height: 6.129vw;
+  background-color: #ff92ba;
+  border-radius: 0 0 3.125vw 3.125vw;
+}
+.polosa:nth-child(even) {
+  background-color: #fae9ac;
+}
+
+/* бегущие строки */
+.stroka {
+  z-index: 30;
+  display: flex;
+  height: 5.645vw;
+  overflow: hidden;
+}
+.stroka1 {
+  background-color: #ffc3d8;
+}
+.stroka2 {
+  background-color: #4bc15a;
+}
+.stroka3,
+.stroka5 {
+  background-color: #94e2fa;
+}
+.stroka4 {
+  background-color: #c3eb7c;
+}
+/* кружевная кромка: ряд кружочков сверху и снизу */
+.stroka::before,
+.stroka::after,
+.beskonechnaya::before,
+.makiyazh::after,
+.spirali::before,
+.spirali::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.435vw;
+  background-image: radial-gradient(circle closest-side, #fffdf2 96%, transparent 100%);
+  background-size: 1.248vw 1.435vw;
+  background-repeat: repeat-x;
+  z-index: 2;
+}
+.stroka::before,
+.beskonechnaya::before,
+.spirali::before {
+  top: -0.726vw;
+}
+.stroka::after,
+.spirali::after {
+  bottom: -0.726vw;
+}
+.makiyazh::after {
+  bottom: -0.726vw;
+}
+.stroka_okno {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 0 6.935vw;
+  overflow: hidden;
+}
+.stroka_tekst {
+  display: flex;
+  width: max-content;
+  font-family: "TT Milks Script", "Kurale", cursive;
+  font-size: 4.032vw;
+  line-height: 4.516vw;
+  white-space: nowrap;
+}
+.stroka_tekst span {
+  padding-right: 3.226vw;
+}
+.podpisi {
+  justify-content: space-between;
+  padding: 0 5.645vw 0 3.065vw;
+}
+.podpis {
+  font-family: "TT Milks Script", "Kurale", cursive;
+  font-size: 4.032vw;
+  line-height: 4.516vw;
+}
+
+/* первый экран */
+.ekran {
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  height: 41.29vw;
+  background-color: #93e2fa;
+}
+.ekran_verh {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 16.29vw;
+  padding: 1.048vw 6.895vw 0 7.169vw;
+}
+.babochki {
+  position: relative;
+  height: 18.468vw;
+}
+.babochki_levo {
+  width: 10.339vw;
+}
+.babochki_pravo {
+  width: 12.056vw;
+}
+.babochka {
+  position: absolute;
+}
+.babochka img {
+  width: 100%;
+}
+.babochka1 {
+  left: 0;
+  top: 0.298vw;
+  width: 10.29vw;
+}
+.babochka2 {
+  left: 3.556vw;
+  top: 10.452vw;
+  width: 6.782vw;
+}
+.babochka3 {
+  left: 0.242vw;
+  top: 0;
+  width: 11.815vw;
+}
+.babochka4 {
+  left: 0;
+  top: 11.774vw;
+  width: 6.742vw;
+}
+.zagolovok {
+  flex: 1;
+  margin-top: 1.411vw;
+  font-size: 10.484vw;
+  line-height: 9.758vw;
+  text-align: center;
+  color: #fffdf2;
+}
+.pryzhki {
+  position: relative;
+  height: 25vw;
+  margin: 0 6.935vw;
+}
+.pryzhki_okno {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.cvety {
+  position: absolute;
+  bottom: 0;
+  left: -20.484vw;
+  display: flex;
+  align-items: flex-end;
+  width: max-content;
+}
+.cvetok1 {
+  width: 13.71vw;
+  margin-right: 2.5vw;
+}
+.cvetok2 {
+  width: 9.597vw;
+  margin-right: 2.54vw;
+}
+.gusenica_pryg {
+  position: absolute;
+  left: 7.903vw;
+  top: -0.282vw;
+  width: 15.758vw;
+}
+
+/* гусеницы едят листья */
+.edyat {
+  display: flex;
+  height: 16.855vw;
+  padding-left: 7.742vw;
+  background-color: #ffc3d8;
+  overflow: hidden;
+}
+.listok {
+  position: relative;
+  flex-shrink: 0;
+  width: 20.992vw;
+  height: 13.645vw;
+  margin-right: 0.419vw;
+}
+.listok1,
+.listok3 {
+  margin-top: 3.548vw;
+}
+.listok2,
+.listok4 {
+  margin-top: -1.129vw;
+}
+.list {
+  position: relative;
+  width: 100%;
+}
+/* целый лист лежит поверх погрызенного и то появляется, то пропадает */
+.list_celyy {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.gusenica_list {
+  position: absolute;
+}
+.listok1 .gusenica_list {
+  left: 12.903vw;
+  top: -2.097vw;
+  width: 7.71vw;
+}
+.listok2 .gusenica_list {
+  left: -0.403vw;
+  top: 6.29vw;
+  width: 10.984vw;
+}
+.listok3 .gusenica_list {
+  left: 13.145vw;
+  top: -2.823vw;
+  width: 7.169vw;
+}
+.listok4 .gusenica_list {
+  left: 8.065vw;
+  top: 7.71vw;
+  width: 11.339vw;
+}
+/* униформа: три бокса */
+.uniforma {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.968vw;
+  height: 29.355vw;
+  background-color: #93e2fa;
+}
+.boks {
+  position: relative;
+  flex-shrink: 0;
+  height: 27.419vw;
+  background-color: #fae9ac;
+}
+.boks_okno {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+/* пунктирная обводка, как у остальных боксов */
+.boks::after {
+  content: "";
+  position: absolute;
+  inset: -0.161vw;
+  z-index: 3;
+  background-image: url(../images/ramka_boks.svg);
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+.boks_cvety::after {
+  background-image: url(../images/ramka_boks_cvety.svg);
+}
+.boks_zahod,
+.boks_vyhod {
+  width: 20.323vw;
+}
+.boks_cvety {
+  width: 41.613vw;
+}
+.nora {
+  position: absolute;
+  top: 7.016vw;
+  width: 8.056vw;
+  height: 13.306vw;
+  border-radius: 50%;
+  background-color: #ff92ba;
+}
+.nora_zahod {
+  left: 10.968vw;
+}
+.nora_vyhod {
+  left: 1.452vw;
+}
+.guba {
+  position: absolute;
+  top: 7vw;
+  width: 4.315vw;
+}
+.guba_levo {
+  left: 15.032vw;
+}
+.guba_pravo {
+  left: 1.129vw;
+}
+.gusenica_zahod,
+.gusenica_vyhod {
+  position: absolute;
+}
+.gusenica_svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.gusenica_zahod {
+  left: 0.581vw;
+  top: 5.613vw;
+  width: 19.331vw;
+}
+.gusenica_vyhod {
+  left: 0.105vw;
+  top: 1.54vw;
+  width: 20.685vw;
+}
+.cvetochek {
+  position: absolute;
+  left: 11.613vw;
+  top: 2.782vw;
+  width: 3.766vw;
+}
+/* цветы летают по боксу */
+.poletcvetka {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+}
+.poletcvetka_y {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.poletcvetka img {
+  width: 100%;
+}
+.poletcvetka1,
+.poletcvetka1 .poletcvetka_y {
+  width: 11.815vw;
+}
+.poletcvetka2,
+.poletcvetka2 .poletcvetka_y {
+  width: 9.694vw;
+}
+.poletcvetka3,
+.poletcvetka3 .poletcvetka_y {
+  width: 10.806vw;
+}
+.poletcvetka4,
+.poletcvetka4 .poletcvetka_y {
+  width: 13.565vw;
+}
+.poletcvetka5,
+.poletcvetka5 .poletcvetka_y {
+  width: 9.153vw;
+}
+.poletcvetka6,
+.poletcvetka6 .poletcvetka_y {
+  width: 11.879vw;
+}
+
+/* бесконечная гусеница */
+.beskonechnaya {
+  z-index: 20;
+  height: 32.097vw;
+  background-color: #ffc2d8;
+}
+.ryad {
+  position: absolute;
+  left: -5.081vw;
+  width: 111.718vw;
+}
+.ryad_svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ryad_verh {
+  top: -0.242vw;
+}
+.ryad_sered {
+  top: 9.992vw;
+}
+.ryad_niz {
+  top: 20.476vw;
+}
+
+/* макияж ДО: четыре арки */
+.makiyazh {
+  display: flex;
+  overflow: hidden;
+  gap: 0.968vw;
+  height: 30.161vw;
+  padding: 0.968vw 0 0 7.903vw;
+  background-color: #ffc2d8;
+}
+.arka {
+  position: relative;
+  flex-shrink: 0;
+  width: 20.323vw;
+  height: 29.194vw;
+}
+.arka_fon {
+  width: 100%;
+}
+.ledi {
+  position: absolute;
+  left: 4.113vw;
+  top: 13.145vw;
+  display: block;
+  width: 12.097vw;
+  height: 16.048vw;
+  background-size: 400% auto;
+  background-repeat: no-repeat;
+}
+.ledi_resnicy {
+  background-image: url(../images/sprite_resnicy.svg);
+}
+.ledi_gubki {
+  background-image: url(../images/sprite_gubki.svg);
+}
+.ledi_bantik {
+  background-image: url(../images/sprite_bantik.svg);
+}
+.ledi_usiki {
+  background-image: url(../images/sprite_usiki.svg);
+}
+
+/* ателье */
+.atelie {
+  z-index: 25;
+  height: 40.645vw;
+  background-color: #ffc2d8;
+}
+.santimetr {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+.santimetr_verh {
+  top: 0;
+}
+.santimetr_niz {
+  top: 36.452vw;
+}
+.atelie_ryad {
+  display: flex;
+  gap: 0.968vw;
+  padding: 5.242vw 0 0 7.903vw;
+}
+.kolonka {
+  display: flex;
+  flex-direction: column;
+  width: 13.226vw;
+  height: 30.161vw;
+}
+.kolonka_kray {
+  justify-content: space-between;
+}
+.kolonka_vnutri {
+  gap: 0.968vw;
+  padding-top: 5.161vw;
+}
+.korobka {
+  width: 13.548vw;
+  margin: -0.161vw;
+  transition: scale 0.4s ease;
+}
+.krylya {
+  width: 27.742vw;
+  margin: -0.161vw;
+}
+
+/* спирали и листья с вопросами */
+.spirali {
+  z-index: 20;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  height: 29.355vw;
+  background-color: #93e2fa;
+}
+.listya {
+  position: relative;
+  flex-shrink: 0;
+}
+.listya_levo {
+  width: 30.758vw;
+  height: 28.702vw;
+  margin: 0.653vw 0 0 6.29vw;
+}
+.listya_pravo {
+  width: 28.581vw;
+  height: 28.798vw;
+  margin: -0.806vw 0 0 -2.855vw;
+}
+.listik,
+.vopros {
+  position: absolute;
+}
+.listik1 {
+  left: 0;
+  top: 4.04vw;
+  width: 12.677vw;
+}
+.listik2 {
+  left: 19.371vw;
+  top: 1.694vw;
+  width: 11.387vw;
+}
+.listik3 {
+  left: 0;
+  top: 11.734vw;
+  width: 11.089vw;
+}
+.listik4 {
+  left: 12.613vw;
+  top: 4.04vw;
+  width: 14.419vw;
+}
+.vopros {
+  perspective: 64.516vw;
+  cursor: pointer;
+}
+.vopros_karta {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s ease;
+}
+.vopros:hover .vopros_karta {
+  transform: rotateY(180deg);
+}
+.vopros_lico,
+.vopros_iznanka {
+  position: absolute;
+  top: 0;
+  backface-visibility: hidden;
+}
+.vopros_lico {
+  left: 0;
+  width: 100%;
+}
+.vopros_iznanka {
+  transform: rotateY(180deg);
+}
+.vopros_obayanie {
+  left: 7.992vw;
+  top: 0;
+  width: 14.129vw;
+  height: 9.774vw;
+}
+.vopros_obayanie .vopros_iznanka {
+  left: -1.161vw;
+  width: 15.29vw;
+}
+.vopros_siyanie {
+  left: 1.46vw;
+  top: 16.774vw;
+  width: 14.597vw;
+  height: 11.177vw;
+}
+.vopros_siyanie .vopros_iznanka {
+  left: 0;
+  width: 14.597vw;
+}
+.vopros_nezhnost {
+  left: 15.492vw;
+  top: 14.597vw;
+  width: 14.387vw;
+  height: 14.105vw;
+}
+.vopros_nezhnost .vopros_iznanka {
+  left: 0;
+  width: 14.387vw;
+}
+.vopros_manery {
+  left: 1.484vw;
+  top: 0;
+  width: 14.71vw;
+  height: 13.452vw;
+}
+.vopros_manery .vopros_iznanka {
+  left: -0.435vw;
+  width: 15.145vw;
+}
+.vopros_graciya {
+  left: 18.823vw;
+  top: 10.653vw;
+  width: 9.758vw;
+  height: 14.121vw;
+}
+.vopros_graciya .vopros_iznanka {
+  left: 0;
+  width: 9.758vw;
+}
+.vopros_legkost {
+  left: 8.258vw;
+  top: 20.895vw;
+  width: 13.258vw;
+  height: 7.903vw;
+}
+.vopros_legkost .vopros_iznanka {
+  left: 0;
+  width: 13.258vw;
+}
+.spiral {
+  position: relative;
+  flex-shrink: 0;
+  width: 30.887vw;
+  height: 29.355vw;
+  margin: -0.073vw 0 0 -1.718vw;
+}
+.spiral_cvetok {
+  position: absolute;
+  display: block;
+}
+.spiral_cvetok img {
+  width: 100%;
+}
+.spiral1 {
+  left: 0.806vw;
+  top: 2.661vw;
+  width: 11.758vw;
+}
+.spiral2 {
+  left: 7.581vw;
+  top: 0;
+  width: 10.218vw;
+}
+.spiral3 {
+  left: 14.597vw;
+  top: 0.242vw;
+  width: 10.218vw;
+}
+.spiral4 {
+  left: 19.097vw;
+  top: 3.774vw;
+  width: 11.79vw;
+}
+.spiral5 {
+  left: 19.677vw;
+  top: 10.968vw;
+  width: 11.21vw;
+}
+.spiral6 {
+  left: 17.016vw;
+  top: 17.823vw;
+  width: 10.726vw;
+}
+.spiral7 {
+  left: 12.097vw;
+  top: 21.129vw;
+  width: 8.226vw;
+}
+.spiral8 {
+  left: 7.016vw;
+  top: 17.823vw;
+  width: 8.395vw;
+}
+.spiral9 {
+  left: 0;
+  top: 10.565vw;
+  width: 8.387vw;
+}
+.spiral10 {
+  left: 7.177vw;
+  top: 12.339vw;
+  width: 8.677vw;
+}
+.spiral11 {
+  left: 12.339vw;
+  top: 11.048vw;
+  width: 6.218vw;
+}
+.spiral12 {
+  left: 15.565vw;
+  top: 14.194vw;
+  width: 5.597vw;
+}
+
+/* волшебство: коконы и искры */
+.volshebstvo {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: 29.355vw;
+  padding-top: 4.758vw;
+  background-color: #ffc2d8;
+}
+.kokony {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 3.379vw;
+  width: 57.742vw;
+  height: 19.919vw;
+  background-color: #49c058;
+}
+/* пунктирная обводка блока с коконами */
+.kokony::after {
+  content: "";
+  position: absolute;
+  inset: -0.161vw;
+  background-image: url(../images/ramka_kokony.svg);
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+.kokon {
+  width: 10.444vw;
+  transform-origin: 50% 0;
+}
+.linia {
+  position: absolute;
+}
+.linia1 {
+  left: -0.161vw;
+  top: 4.597vw;
+  width: 23.065vw;
+}
+.linia2 {
+  left: -0.161vw;
+  top: 24.516vw;
+  width: 23.065vw;
+}
+.linia5 {
+  left: 8.871vw;
+  top: 4.597vw;
+  width: 12.419vw;
+}
+.linia3 {
+  left: 77.177vw;
+  top: 24.516vw;
+  width: 23.065vw;
+}
+.linia4 {
+  left: 77.177vw;
+  top: 4.597vw;
+  width: 23.065vw;
+}
+.linia6 {
+  left: 78.79vw;
+  top: 4.597vw;
+  width: 12.258vw;
+}
+.iskra {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  cursor: pointer;
+}
+.iskra img {
+  width: 100%;
+  transition: scale 0.3s ease;
+}
+.iskra1 {
+  left: 8.629vw;
+  top: 20.976vw;
+  width: 4.597vw;
+}
+.iskra2 {
+  left: 13.387vw;
+  top: 10.968vw;
+  width: 4.597vw;
+}
+.iskra3 {
+  left: 6.371vw;
+  top: 0.565vw;
+  width: 5.25vw;
+}
+.iskra4 {
+  left: 86.21vw;
+  top: 1.048vw;
+  width: 4.597vw;
+}
+.iskra5 {
+  left: 81.29vw;
+  top: 9.355vw;
+  width: 4.25vw;
+}
+.iskra6 {
+  left: 81.129vw;
+  top: 20.726vw;
+  width: 4.839vw;
+}
+
+/* подвал */
+.podval {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8.065vw;
+  height: 10.403vw;
+  padding: 2.903vw 0 0 10.726vw;
+  background-color: #93e2fa;
+}
+.imya {
+  position: relative;
+  z-index: 1;
+  font-size: 2.581vw;
+  line-height: 2.419vw;
+  color: #ff92ba;
+  text-transform: uppercase;
+}
+.babochka_polet {
+  position: absolute;
+  left: 7.661vw;
+  top: 1.371vw;
+  z-index: 2;
+  width: 8.411vw;
+}
+.babochka_polet img {
+  width: 100%;
+}

@@ -1,0 +1,714 @@
+/* бегущие строки: поле статично, двигается только текст */
+.stroka_tekst {
+  animation: begushaya 16s linear infinite;
+}
+.stroka_obratno {
+  animation-name: begushaya-obratno;
+}
+@keyframes begushaya {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+@keyframes begushaya-obratno {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* бабочки: немного кружат на месте и машут крыльями.
+   крылья сжимаются вдоль своей оси: поворачиваем, сжимаем, поворачиваем обратно */
+.babochka {
+  animation: kruzhit 5s ease-in-out infinite alternate;
+}
+.babochka2 {
+  animation-delay: -1.5s;
+}
+.babochka3 {
+  animation-delay: -3s;
+}
+.babochka4 {
+  animation-delay: -4s;
+}
+.babochka img,
+.babochka_polet img {
+  animation: mahat 0.35s ease-in-out infinite alternate;
+}
+.babochka1 img {
+  --ugol: 37.7deg;
+}
+.babochka2 img {
+  --ugol: -19.5deg;
+  animation-delay: -0.1s;
+}
+.babochka3 img {
+  --ugol: -31.5deg;
+  animation-delay: -0.2s;
+}
+.babochka4 img {
+  --ugol: 18.9deg;
+  animation-delay: -0.05s;
+}
+.babochka_polet img {
+  --ugol: 90deg;
+}
+@keyframes kruzhit {
+  0% {
+    translate: 0 0;
+  }
+  33% {
+    translate: 0.968vw -0.806vw;
+  }
+  66% {
+    translate: -0.806vw 0.484vw;
+  }
+  100% {
+    translate: 0.484vw 0.968vw;
+  }
+}
+@keyframes mahat {
+  0% {
+    transform: rotate(var(--ugol)) scaleX(1) rotate(calc(-1 * var(--ugol)));
+  }
+  100% {
+    transform: rotate(var(--ugol)) scaleX(0.35) rotate(calc(-1 * var(--ugol)));
+  }
+}
+
+/* гусеница прыгает на месте, цветы бегут навстречу (как динозаврик) */
+.cvety {
+  animation: begushaya 8s linear infinite;
+}
+.gusenica_pryg {
+  animation: pryzhok 2s infinite;
+}
+/* за 2 секунды мимо проезжает пара цветов: высокий (цветок 1) и низкий (цветок 2).
+   гусеница прыгает и приземляется на высоту того цветка, который под ней:
+   0% — стоит на высоком цветке, 46% — опускается на низкий (на 63px ниже),
+   100% — снова на высоком */
+@keyframes pryzhok {
+  0% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  23% {
+    translate: 0 -6.452vw;
+    animation-timing-function: ease-in;
+  }
+  46.4% {
+    translate: 0 5.113vw;
+    animation-timing-function: ease-out;
+  }
+  73% {
+    translate: 0 -2.419vw;
+    animation-timing-function: ease-in;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+/* листья шелестят, дырочки выгрызаются покадрово, гусеницы выглядывают */
+.listok {
+  animation: shelest 2.4s ease-in-out infinite alternate;
+}
+.listok2 {
+  animation-delay: -0.8s;
+}
+.listok3 {
+  animation-delay: -1.6s;
+}
+.listok4 {
+  animation-delay: -1.1s;
+}
+@keyframes shelest {
+  0% {
+    rotate: -4deg;
+  }
+  100% {
+    rotate: 4deg;
+  }
+}
+/* листы то целые, то погрызенные: целый лист поверх погрызенного
+   появляется и пропадает покадрово (steps) */
+.list_celyy {
+  animation: list-celyy 3s steps(1) infinite;
+}
+.listok2 .list_celyy,
+.listok4 .list_celyy {
+  animation-delay: -1.5s;
+}
+@keyframes list-celyy {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+.gusenica_list {
+  animation: vylezaet 3s ease-in-out infinite alternate;
+}
+/* гусеницы вылезают из-под листа сбоку и прячутся обратно под него */
+.listok1 .gusenica_list,
+.listok3 .gusenica_list {
+  --spryatat: -7.258vw 2.016vw;
+}
+.listok2 .gusenica_list {
+  --spryatat: 8.871vw -2.419vw;
+  animation-delay: -1.5s;
+}
+.listok4 .gusenica_list {
+  --spryatat: -6.452vw -3.629vw;
+  animation-delay: -1.5s;
+}
+.listok:hover .gusenica_list {
+  animation: spryatatsya 0.25s ease-in forwards;
+}
+@keyframes vylezaet {
+  0% {
+    translate: var(--spryatat);
+  }
+  60%,
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes spryatatsya {
+  100% {
+    translate: var(--spryatat);
+  }
+}
+
+/* униформа: гусеницы в боксах заход и выход стоят на месте,
+   слегка двигается каждый шарик (по очереди) и лапки */
+.gusenica_svg .shar {
+  animation: shar-kach 1.2s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.4s);
+}
+.gusenica_svg .lapka {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: lapka 0.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.2s);
+}
+@keyframes shar-kach {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(2px, -6px);
+  }
+}
+
+/* цветы в центральном боксе: летают и отталкиваются от бортов, крутятся вокруг себя */
+.poletcvetka {
+  animation: bort-x 7s linear infinite alternate;
+}
+.poletcvetka_y {
+  animation: bort-y 5s linear infinite alternate;
+}
+.poletcvetka img {
+  animation: krutitsya 10s linear infinite;
+}
+@keyframes bort-x {
+  0% {
+    left: 0;
+  }
+  100% {
+    left: var(--x);
+  }
+}
+@keyframes bort-y {
+  0% {
+    top: 0;
+  }
+  100% {
+    top: var(--y);
+  }
+}
+@keyframes krutitsya {
+  0% {
+    rotate: 0deg;
+  }
+  100% {
+    rotate: 360deg;
+  }
+}
+.poletcvetka1 {
+  --x: 71.6%;
+  animation-delay: -0.6s;
+  animation-duration: 6.2s;
+}
+.poletcvetka1 .poletcvetka_y {
+  --y: 56.9%;
+  animation-delay: -0.7s;
+  animation-duration: 4.4s;
+}
+.poletcvetka2 {
+  --x: 76.7%;
+  animation-delay: -3.4s;
+  animation-duration: 7.4s;
+}
+.poletcvetka2 .poletcvetka_y {
+  --y: 64.6%;
+  animation-delay: -3.5s;
+  animation-duration: 5.1s;
+}
+.poletcvetka3 {
+  --x: 74%;
+  animation-delay: -6.7s;
+  animation-duration: 6.8s;
+}
+.poletcvetka3 .poletcvetka_y {
+  --y: 60.6%;
+  animation-delay: -0.5s;
+  animation-duration: 4.8s;
+}
+.poletcvetka4 {
+  --x: 67.4%;
+  animation-delay: -0.2s;
+  animation-duration: 8s;
+}
+.poletcvetka4 .poletcvetka_y {
+  --y: 53.6%;
+  animation-delay: -4.7s;
+  animation-duration: 5.6s;
+}
+.poletcvetka5 {
+  --x: 78%;
+  animation-delay: -3.9s;
+  animation-duration: 6.6s;
+}
+.poletcvetka5 .poletcvetka_y {
+  --y: 68.7%;
+  animation-delay: -0.3s;
+  animation-duration: 3.9s;
+}
+.poletcvetka6 {
+  --x: 71.5%;
+  animation-delay: -4.7s;
+  animation-duration: 7.8s;
+}
+.poletcvetka6 .poletcvetka_y {
+  --y: 59.4%;
+  animation-delay: -3.7s;
+  animation-duration: 4.6s;
+}
+.poletcvetka2 img,
+.poletcvetka5 img {
+  animation-duration: 7s;
+}
+
+/* бесконечная гусеница: сначала экран пустой, гусеница проползает три ряда по очереди */
+.ryad_verh {
+  animation: ryad-verh 15s linear infinite;
+}
+.ryad_sered {
+  animation: ryad-sered 15s linear infinite;
+}
+.ryad_niz {
+  animation: ryad-niz 15s linear infinite;
+}
+/* ползание: каждый шарик поднимается и опускается с отставанием
+   от соседнего — по гусенице бежит волна; лапки покачиваются в стороны */
+.ryad_svg .shar {
+  animation: volna 0.9s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.15s);
+}
+.ryad_svg .lapka {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: lapka 0.45s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.09s);
+}
+@keyframes ryad-verh {
+  0% {
+    translate: 105.081vw 0;
+  }
+  40%,
+  100% {
+    translate: -106.613vw 0;
+  }
+}
+@keyframes ryad-sered {
+  0%,
+  28% {
+    translate: -106.613vw 0;
+  }
+  68%,
+  100% {
+    translate: 105.081vw 0;
+  }
+}
+@keyframes ryad-niz {
+  0%,
+  56% {
+    translate: 105.081vw 0;
+  }
+  96%,
+  100% {
+    translate: -106.613vw 0;
+  }
+}
+@keyframes volna {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes lapka {
+  0% {
+    transform: rotate(-14deg);
+  }
+  100% {
+    transform: rotate(14deg);
+  }
+}
+
+/* макияж ДО: покадровая (спрайтовая) анимация.
+   в спрайте 4 кадра по горизонтали: исходная гусеница и гусеница с деталями.
+   сдвиг: 100% / (4 - 1) * 4 = 133.333% */
+.ledi {
+  animation: makiyazh 1.6s steps(4) infinite alternate;
+}
+.ledi_gubki {
+  animation-delay: -0.4s;
+}
+.ledi_bantik {
+  animation-delay: -0.8s;
+  animation-duration: 2s;
+}
+.ledi_usiki {
+  animation-delay: -1.2s;
+  animation-duration: 1.2s;
+}
+@keyframes makiyazh {
+  0% {
+    background-position-x: 0;
+  }
+  100% {
+    background-position-x: 133.333%;
+  }
+}
+
+/* ателье: боксы в паре меняются местами по высоте.
+   пуговицы 1 опускаются на уровень катушки, катушка поднимается на уровень пуговиц и обратно;
+   так же иголка 1 и пуговицы 2, иголка 2 и пуговицы 3, катушка 2 и пуговицы 4.
+   при наведении бокс останавливается и немного увеличивается */
+.korobka {
+  animation: 2.2s ease-in-out infinite alternate;
+}
+.vniz {
+  animation-name: vniz;
+}
+.vverh {
+  animation-name: vverh;
+}
+.korobka:hover {
+  animation-play-state: paused;
+  scale: 1.1;
+}
+@keyframes vniz {
+  0% {
+    translate: 0 0;
+  }
+  100% {
+    translate: 0 5.161vw;
+  }
+}
+@keyframes vverh {
+  0% {
+    translate: 0 0;
+  }
+  100% {
+    translate: 0 -5.161vw;
+  }
+}
+
+/* листья шелестят, по наведению листок с вопросом переворачивается (в layout.css) */
+.listik,
+.vopros {
+  animation: shelest-malo 2.2s ease-in-out infinite alternate;
+}
+.listik2,
+.vopros_siyanie,
+.listik4,
+.vopros_graciya {
+  animation-delay: -0.7s;
+}
+.vopros_nezhnost,
+.listik3,
+.vopros_legkost {
+  animation-delay: -1.4s;
+}
+@keyframes shelest-malo {
+  0% {
+    rotate: -3deg;
+  }
+  100% {
+    rotate: 3deg;
+  }
+}
+
+/* спираль: цветы появляются по очереди, начиная с большого левого,
+   и каждый крутится по часовой стрелке */
+.spiral_cvetok {
+  animation: spiral-poyavlenie 6s ease-out infinite both;
+}
+.spiral_cvetok img {
+  animation: krutitsya 4s linear infinite;
+}
+.spiral2 {
+  animation-delay: 0.2s;
+}
+.spiral3 {
+  animation-delay: 0.4s;
+}
+.spiral4 {
+  animation-delay: 0.6s;
+}
+.spiral5 {
+  animation-delay: 0.8s;
+}
+.spiral6 {
+  animation-delay: 1s;
+}
+.spiral7 {
+  animation-delay: 1.2s;
+}
+.spiral8 {
+  animation-delay: 1.4s;
+}
+.spiral9 {
+  animation-delay: 1.6s;
+}
+.spiral10 {
+  animation-delay: 1.8s;
+}
+.spiral11 {
+  animation-delay: 2s;
+}
+.spiral12 {
+  animation-delay: 2.2s;
+}
+@keyframes spiral-poyavlenie {
+  0% {
+    scale: 0;
+    opacity: 0;
+  }
+  6%,
+  85% {
+    scale: 1;
+    opacity: 1;
+  }
+  95%,
+  100% {
+    scale: 0;
+    opacity: 0;
+  }
+}
+
+/* коконы: маятники от верхней точки и лёгкая дрожь */
+.kokon {
+  animation:
+    mayatnik 2.6s ease-in-out infinite alternate,
+    drozh 0.18s steps(2) infinite;
+}
+.kokon:nth-child(2) {
+  animation-delay: -0.9s, 0s;
+}
+.kokon:nth-child(3) {
+  animation-delay: -1.7s, 0s;
+}
+.kokon:nth-child(4) {
+  animation-delay: -0.4s, 0s;
+}
+@keyframes mayatnik {
+  0% {
+    rotate: -6deg;
+  }
+  100% {
+    rotate: 6deg;
+  }
+}
+@keyframes drozh {
+  0% {
+    translate: -0.081vw 0;
+  }
+  100% {
+    translate: 0.081vw 0;
+  }
+}
+
+/* искры: движутся по пунктирным траекториям и пульсируют,
+   по ховеру останавливаются и увеличиваются */
+.iskra {
+  animation: 3.2s ease-in-out infinite alternate;
+}
+.iskra img {
+  animation: puls 1.1s ease-in-out infinite alternate;
+}
+.iskra:hover {
+  animation-play-state: paused;
+}
+.iskra:hover img {
+  animation: none;
+  scale: 1.6;
+}
+.iskra1 {
+  animation-name: iskra-vpravo;
+}
+.iskra3 {
+  animation-name: iskra-vpravo;
+  animation-delay: -1.6s;
+}
+.iskra2 {
+  animation-name: iskra-vniz;
+}
+.iskra4,
+.iskra6 {
+  animation-name: iskra-vlevo;
+}
+.iskra6 {
+  animation-delay: -1.6s;
+}
+.iskra5 {
+  animation-name: iskra-vniz;
+  animation-delay: -1.2s;
+}
+@keyframes iskra-vpravo {
+  0% {
+    translate: -3.226vw 0;
+  }
+  100% {
+    translate: 8.871vw 0;
+  }
+}
+@keyframes iskra-vlevo {
+  0% {
+    translate: 3.226vw 0;
+  }
+  100% {
+    translate: -8.871vw 0;
+  }
+}
+@keyframes iskra-vniz {
+  0% {
+    translate: 0 -6.452vw;
+  }
+  100% {
+    translate: 0 6.452vw;
+  }
+}
+@keyframes puls {
+  0% {
+    scale: 0.85;
+  }
+  100% {
+    scale: 1.2;
+  }
+}
+
+/* подвал: бабочка пролетает слева направо, за ней по очереди появляются тексты */
+.babochka_polet {
+  animation: polet 10s linear infinite;
+}
+@keyframes polet {
+  0% {
+    translate: -16.129vw 0;
+  }
+  20% {
+    translate: 15.645vw -0.645vw;
+  }
+  40% {
+    translate: 47.419vw 0.484vw;
+  }
+  55% {
+    translate: 71.29vw -0.484vw;
+  }
+  70%,
+  100% {
+    translate: 95.161vw 0;
+  }
+}
+.imya {
+  opacity: 0;
+  animation: 10s linear infinite;
+}
+.imya1 {
+  animation-name: imya1;
+}
+.imya2 {
+  animation-name: imya2;
+}
+.imya3 {
+  animation-name: imya3;
+}
+.imya4 {
+  animation-name: imya4;
+}
+@keyframes imya1 {
+  0%,
+  9% {
+    opacity: 0;
+  }
+  13%,
+  92% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes imya2 {
+  0%,
+  23% {
+    opacity: 0;
+  }
+  27%,
+  92% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes imya3 {
+  0%,
+  36% {
+    opacity: 0;
+  }
+  40%,
+  92% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes imya4 {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  54%,
+  92% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
