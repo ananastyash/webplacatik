@@ -1,22 +1,219 @@
-/* сайт резиновый: все размеры в vw, поэтому на любом ноутбуке
-   (1280, 1440, 1536, 1920) макет масштабируется целиком */
+/* Планшет и общие правила для небольших экранов */
+@media screen and (max-width: 1023px) {
+  .bortik, .polosa:nth-child(n + 9), .ryad_niz,
+  .atelie_ryad .korobka:first-child, .kokon_okno:nth-child(n + 3) {
+    display: none;
+  }
 
-/* узкие экраны (планшет и телефон): строки текста чуть крупнее,
-   чтобы оставались читаемыми */
-@media screen and (max-width: 768px) {
-  .stroka_tekst,
-  .podpis {
-    font-size: 5.2vw;
+  /* Шапка и первый экран */
+  .shapka { height: 17vw; }
+  .polosa { height: 12.5vw; border-radius: 0 0 6.25vw 6.25vw; }
+  .stroka { height: 6.5vw; }
+  .ekran { height: 76.25vw; }
+  .ekran_verh { position: relative; height: 42vw; padding: 0; }
+  .zagolovok { margin-top: 2vw; font-size: 14.2vw; line-height: 14.5vw; }
+  .babochki { position: absolute; top: 18vw; width: 50vw; }
+  .babochki_levo { left: 0; }
+  .babochki_pravo { right: 0; }
+  .babochka1 { left: 6.5vw; top: 0.4vw; width: 11.5vw; }
+  .babochka2 { left: 26.3vw; top: 4.7vw; width: 14.5vw; }
+  .babochka3 { left: 31.5vw; top: 1.6vw; width: 16vw; }
+  .babochka4 { left: 8vw; top: 10.1vw; width: 12.4vw; }
+
+  /* Zoom увеличивает сразу весь блок вместе с анимацией. */
+  .pryzhki { zoom: 1.37; }
+  .cvety { left: -26.937vw; }
+  .gusenica_pryg { left: 1.45vw; }
+  .edyat, .uniforma, .beskonechnaya, .spirali { zoom: 1.15; }
+  .edyat { padding-left: 0; justify-content: center; }
+  .listya_levo { margin-left: 0.35vw; }
+  .beskonechnaya { height: 26.5vw; --sprava: 92.04vw; }
+  .ryad_verh, .ryad_sered { animation: dva-ryada 8.8s linear infinite; }
+  .ryad_verh {
+    top: 2vw;
+    --nachalo: var(--sprava);
+    --konec: -106.64vw;
   }
-  .imya {
-    font-size: 3vw;
-    line-height: 3vw;
+  .ryad_sered {
+    top: 14.5vw;
+    --nachalo: -106.64vw;
+    --konec: var(--sprava);
+    animation-delay: -4.4s;
   }
+
+  /* Арки переносятся в два ряда */
+  .makiyazh {
+    flex-wrap: wrap;
+    justify-content: center;
+    height: auto;
+    gap: 1.5vw;
+    padding: 1vw 0 0;
+  }
+  .arka { zoom: 2.387; }
+
+  /* Ателье: расположение названо прямо в сетке */
+  .atelie { height: 61.5vw; --razmer-krylev: 1.44; }
+  .santimetr { transform: scale(var(--razmer-krylev), 0.88); }
+  .santimetr_verh { transform-origin: top; }
+  .santimetr_niz { top: auto; bottom: 0; transform-origin: bottom; }
+  .atelie_ryad {
+    display: grid;
+    grid-template-columns: 28vw 40vw 28vw;
+    grid-template-rows: repeat(2, 21.4vw);
+    grid-template-areas:
+      "igolka krylya pugovicy"
+      "pugovicy2 krylya katushka";
+    gap: 1.2vw;
+    justify-content: center;
+    padding: 9.6vw 0 0;
+  }
+  .kolonka { width: 100%; height: auto; padding: 0; }
+  .korobka { width: 100%; margin: 0; }
+  .kolonka:nth-child(1) { grid-area: igolka; }
+  .kolonka:nth-child(2) { grid-area: pugovicy2; }
+  .kolonka:nth-child(4) { grid-area: pugovicy; }
+  .kolonka:nth-child(5) { grid-area: katushka; }
+  .krylya { grid-area: krylya; margin: 0; zoom: var(--razmer-krylev); }
+
+  /* Два кокона */
+  .volshebstvo { height: 45vw; padding-top: 6.4vw; }
+  .kokony { width: 49vw; height: 32.7vw; gap: 4.2vw; }
+  .kokony::after {
+    background-image: none;
+    border: 0.32vw dashed #fae9ac;
+    border-radius: 0.8vw;
+  }
+  .kokon_okno { width: 17.65vw; }
+  .plashka { width: 24vw; }
+
+  /* Линии и звёзды */
+  .linia1, .linia2, .linia3, .linia4 { width: 26vw; }
+  .linia3, .linia4 { left: 74vw; }
+  .linia1, .linia4, .linia5, .linia6 { top: 6.3vw; }
+  .linia2, .linia3 { top: 39vw; }
+  .linia5, .linia6 { width: 20vw; }
+  .linia5 { left: 5.5vw; }
+  .linia6 { left: 74.5vw; }
+  .iskra1 { top: 35.5vw; }
+  .iskra2, .iskra5 { top: 19vw; }
+  .iskra3 { top: 2.3vw; }
+  .iskra4 { top: 2.77vw; }
+  .iskra2 { left: 14.24vw; }
+  .iskra5 { left: 80.14vw; }
+  .iskra6 { left: 88vw; top: 35.2vw; }
+
+  /* Подвал */
+  .podval { height: 12vw; }
+  .stroka5 .stroka_tekst span:nth-child(1), .imya1 { left: 2vw; }
+  .stroka5 .stroka_tekst span:nth-child(3), .imya4 { left: 81.5vw; }
+  .imya { font-size: 3.45vw; line-height: 1; }
+  .imya2 { left: 30.5vw; }
+  .imya3 { left: 54.5vw; }
 }
 
-/* если в системе включено «уменьшить движение» — анимации замедляются */
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 30s !important;
+/* Цикл двух рядов, с перекрытием проходов. */
+@keyframes dva-ryada {
+  0% { translate: var(--nachalo) 0; }
+  75%, 100% { translate: var(--konec) 0; }
+}
+
+/* Телефон: меняем только то, что отличается от планшета */
+@media screen and (max-width: 767px) {
+  .polosa:nth-child(n + 7), .listok3, .listok4,
+  .arka:nth-child(2), .arka:nth-child(3), .kokon_okno:nth-child(2) {
+    display: none;
   }
+
+  .shapka { height: 25vw; }
+  .polosa { height: 16.67vw; border-radius: 0 0 8.33vw 8.33vw; }
+  .stroka { height: 11vw; }
+  .stroka_tekst, .podpis { font-size: 5.2vw; }
+  .stroka:not(.stroka5) .stroka_tekst { font-size: 7.5vw; line-height: 9vw; }
+
+  /* Одинаковая крупная оборка, с учётом zoom у двух блоков. */
+  .stroka, .beskonechnaya, .makiyazh, .spirali {
+    --zub: 3vw;
+    --polovina: calc(var(--zub) / 2);
+  }
+  .beskonechnaya { --zub: 1.277vw; }
+  .spirali { --zub: 0.962vw; }
+  .stroka::before, .stroka::after, .beskonechnaya::before,
+  .makiyazh::after, .spirali::before, .spirali::after {
+    height: var(--polovina);
+    background-size: var(--zub) var(--polovina);
+  }
+  .stroka::before, .beskonechnaya::before,
+  .makiyazh::after, .spirali::after {
+    background-image: radial-gradient(circle var(--polovina) at 50% 100%, #fffdf2 98%, transparent 100%);
+  }
+  .stroka::after, .spirali::before {
+    background-image: radial-gradient(circle var(--polovina) at 50% 0, #fffdf2 98%, transparent 100%);
+  }
+  .stroka::before, .beskonechnaya::before { top: calc(-1 * var(--polovina)); }
+  .stroka::after { bottom: calc(-1 * var(--polovina)); }
+  .spirali::before { top: 0; }
+  .makiyazh::after, .spirali::after { bottom: 0; }
+  .ekran { height: 126vw; }
+  .ekran_verh { height: 61vw; }
+  .zagolovok { font-size: 15.8vw; line-height: 16vw; }
+  .babochki { top: 22vw; }
+  .babochka1 { left: 4vw; top: 17vw; width: 17vw; }
+  .babochka2 { left: 22vw; top: 5.5vw; width: 22vw; }
+  .babochka3 { left: 0; top: 0; width: 27vw; }
+  .babochka4 { left: 26vw; top: 16vw; width: 20vw; }
+  .pryzhki { zoom: 2.6; }
+  .cvety { left: -17.037vw; }
+  .gusenica_pryg { left: 11.35vw; }
+
+  /* Два листа, три бокса в два ряда, две гусеницы */
+  .edyat { zoom: 2.25; }
+  .uniforma { zoom: 2.32; height: 56vw; flex-wrap: wrap; align-content: center; }
+  .boks_cvety { order: -1; }
+  .beskonechnaya { zoom: 2.35; height: 34.6vw; --sprava: 47.64vw; }
+  .ryad_verh, .ryad_sered { animation-duration: 6.4s; }
+  .ryad_verh { top: 3.5vw; }
+  .ryad_sered { top: 18.8vw; animation-delay: -3.2s; }
+
+  /* По одной арке в ряд */
+  .arka { zoom: 4.8; }
+
+  /* Те же элементы ателье, другой порядок */
+  .atelie { height: 224vw; --razmer-krylev: 3.28; }
+  .atelie_ryad {
+    grid-template-columns: repeat(2, 44vw);
+    grid-template-rows: 32vw 100.3vw 32vw;
+    grid-template-areas:
+      "pugovicy katushka"
+      "krylya krylya"
+      "igolka pugovicy2";
+    gap: 21vw 3vw;
+    padding: 6vw 0 0;
+  }
+  .santimetr { transform: scale(var(--razmer-krylev), 2.4); transform-origin: top; }
+  .santimetr_verh { top: 47vw; }
+  .santimetr_niz { top: 161vw; bottom: auto; }
+
+  /* Листья и цветы столбиком */
+  .spirali { zoom: 3.12; height: 89vw; flex-direction: column; align-items: center; gap: 0.8vw; }
+  .listya_levo, .spiral, .listya_pravo { margin: 0; }
+
+  /* Один кокон */
+  .volshebstvo { height: 82vw; padding-top: 9vw; }
+  .kokony { width: 52vw; height: 64vw; }
+  .kokon_okno { width: 34vw; }
+  .plashka { width: 44vw; }
+  .linia1, .linia4, .linia5, .linia6 { top: 9vw; }
+  .linia2, .linia3 { top: 73vw; }
+  .linia5, .linia6 { transform: scaleY(1.95); transform-origin: top; }
+  .iskra1, .iskra6 { top: 69.3vw; }
+  .iskra2, .iskra5 { top: 36vw; }
+  .iskra3 { top: 5vw; }
+  .iskra4 { top: 5.5vw; }
+  .podval { height: 11vw; }
+  .imya { font-size: 3vw; line-height: 3vw; }
+}
+
+/* Системное уменьшение движения */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 30s !important; }
 }

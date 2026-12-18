@@ -2,6 +2,7 @@
    все размеры в vw: макет 1240px = 100vw, сайт тянется вместе с окном */
 * {
   box-sizing: border-box;
+  cursor: url("../images/kursor.svg") 16 16, auto;
 }
 html {
   overflow-x: hidden;
@@ -63,7 +64,7 @@ section {
   z-index: 30;
   display: flex;
   height: 5.645vw;
-  overflow: hidden;
+  overflow: visible;
 }
 .stroka1 {
   background-color: #ffc3d8;
@@ -107,16 +108,30 @@ section {
 .makiyazh::after {
   bottom: -0.726vw;
 }
+/* Оборки и границы движения */
+.stroka::before, .beskonechnaya::before {
+  top: -0.65vw;
+  height: 0.65vw;
+  background-image: radial-gradient(circle at 50% 100%, #fffdf2 0 0.60vw, transparent 0.63vw);
+  background-size: 1.248vw 0.65vw;
+}
+.stroka::after {
+  bottom: -0.65vw;
+  height: 0.65vw;
+  background-image: radial-gradient(circle at 50% 0, #fffdf2 0 0.60vw, transparent 0.63vw);
+  background-size: 1.248vw 0.65vw;
+}
 .stroka_okno {
   display: flex;
   align-items: center;
   width: 100%;
-  margin: 0 6.935vw;
+  margin: 0;
   overflow: hidden;
 }
 .stroka_tekst {
   display: flex;
   width: max-content;
+  flex-shrink: 0;
   font-family: "TT Milks Script", "Kurale", cursive;
   font-size: 4.032vw;
   line-height: 4.516vw;
@@ -124,7 +139,21 @@ section {
 }
 .stroka_tekst span {
   padding-right: 3.226vw;
+  flex-shrink: 0;
 }
+.stroka5 .stroka_tekst {
+  position: relative;
+  width: 100%;
+  height: 4.516vw;
+}
+.stroka5 .stroka_tekst span {
+  position: absolute;
+  top: 0;
+  padding: 0;
+}
+.stroka5 .stroka_tekst span:nth-child(1) { left: 10.4vw; }
+.stroka5 .stroka_tekst span:nth-child(2) { left: 50%; transform: translateX(-50%); }
+.stroka5 .stroka_tekst span:nth-child(3) { left: 75.7vw; }
 .podpisi {
   justify-content: space-between;
   padding: 0 5.645vw 0 3.065vw;
@@ -197,7 +226,7 @@ section {
 .pryzhki {
   position: relative;
   height: 25vw;
-  margin: 0 6.935vw;
+  margin: 0;
 }
 .pryzhki_okno {
   position: absolute;
@@ -207,7 +236,7 @@ section {
 .cvety {
   position: absolute;
   bottom: 0;
-  left: -20.484vw;
+  left: -13.549vw;
   display: flex;
   align-items: flex-end;
   width: max-content;
@@ -222,9 +251,10 @@ section {
 }
 .gusenica_pryg {
   position: absolute;
-  left: 7.903vw;
+  left: 14.838vw;
   top: -0.282vw;
   width: 15.758vw;
+  overflow: visible;
 }
 
 /* гусеницы едят листья */
@@ -253,6 +283,7 @@ section {
 .list {
   position: relative;
   width: 100%;
+  pointer-events: none;
 }
 /* целый лист лежит поверх погрызенного и то появляется, то пропадает */
 .list_celyy {
@@ -260,28 +291,60 @@ section {
   left: 0;
   top: 0;
 }
-.gusenica_list {
-  position: absolute;
+.listok1 .list, .listok3 .list {
+  transform: scaleY(-1);
 }
-.listok1 .gusenica_list {
+/* Область наведения остаётся на месте, когда гусеница прячется. */
+.gusenica_okno {
+  position: absolute;
+  pointer-events: none;
+}
+.gusenica_list {
+  width: 100%;
+  pointer-events: auto;
+}
+.gusenica_okno::after {
+  content: "";
+  position: absolute;
+  inset: -0.6vw;
+  pointer-events: none;
+}
+.gusenica_okno:hover::after {
+  pointer-events: auto;
+}
+.listok1 .gusenica_okno {
   left: 12.903vw;
   top: -2.097vw;
   width: 7.71vw;
 }
-.listok2 .gusenica_list {
+.listok2 .gusenica_okno {
   left: -0.403vw;
   top: 6.29vw;
   width: 10.984vw;
 }
-.listok3 .gusenica_list {
+.listok3 .gusenica_okno {
   left: 13.145vw;
   top: -2.823vw;
   width: 7.169vw;
 }
-.listok4 .gusenica_list {
+.listok4 .gusenica_okno {
   left: 8.065vw;
   top: 7.71vw;
   width: 11.339vw;
+}
+/* Покрываем небольшую область, в которой гусеница может оказаться. */
+.listok1 .gusenica_okno::after,
+.listok3 .gusenica_okno::after {
+  left: -7.9vw;
+  bottom: -2.7vw;
+}
+.listok2 .gusenica_okno::after {
+  right: -9.5vw;
+  top: -3vw;
+}
+.listok4 .gusenica_okno::after {
+  left: -7.1vw;
+  top: -4.3vw;
 }
 /* униформа: три бокса */
 .uniforma {
@@ -295,7 +358,7 @@ section {
 .boks {
   position: relative;
   flex-shrink: 0;
-  height: 27.419vw;
+  height: 25.8vw;
   background-color: #fae9ac;
 }
 .boks_okno {
@@ -323,56 +386,72 @@ section {
 .boks_cvety {
   width: 41.613vw;
 }
-.nora {
+/* Окошки: тёмная часть сзади, светлая поверх гусеницы. */
+.portal {
   position: absolute;
-  top: 7.016vw;
-  width: 8.056vw;
-  height: 13.306vw;
-  border-radius: 50%;
-  background-color: #ff92ba;
+  inset: 0;
+  z-index: 0;
 }
-.nora_zahod {
-  left: 10.968vw;
+.portal_left {
+  right: 1vw;
 }
-.nora_vyhod {
-  left: 1.452vw;
+.portal_right {
+  left: 1vw;
 }
+.nora,
 .guba {
   position: absolute;
-  top: 7vw;
-  width: 4.315vw;
+  top: 50%;
+  height: 18vw;
+  width: auto;
+  transform: translateY(-50%);
 }
-.guba_levo {
-  left: 15.032vw;
+.nora {
+  z-index: 0;
 }
-.guba_pravo {
-  left: 1.129vw;
+.guba {
+  z-index: 2;
 }
-.gusenica_zahod,
-.gusenica_vyhod {
+.portal_left .nora,
+.portal_left .guba {
+  right: 0;
+}
+.portal_right .nora,
+.portal_right .guba {
+  left: 0;
+}
+.portal_mask {
   position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
 }
-.gusenica_svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
+/* Граница скрытия чуть заходит под светлую полоску. */
+.portal_left .portal_mask {
+  right: 1.2vw;
 }
-.gusenica_zahod {
-  left: 0.581vw;
-  top: 5.613vw;
-  width: 19.331vw;
+.portal_right .portal_mask {
+  left: 1.2vw;
 }
+.gusenica_zahod, .gusenica_vyhod {
+  position: absolute;
+  top: 7.016vw;
+  width: 18vw;
+}
+.gusenica_zahod { right: 0; }
 .gusenica_vyhod {
-  left: 0.105vw;
-  top: 1.54vw;
-  width: 20.685vw;
+  left: -21.6vw;
+  top: 5.923vw;
+  width: 21.6vw;
+}
+.gusenica_celaya {
+  width: 100%;
 }
 .cvetochek {
   position: absolute;
-  left: 11.613vw;
-  top: 2.782vw;
-  width: 3.766vw;
+  left: 17.52vw;
+  top: -0.84vw;
+  width: 3.12vw;
 }
 /* цветы летают по боксу */
 .poletcvetka {
@@ -424,15 +503,24 @@ section {
   position: absolute;
   left: -5.081vw;
   width: 111.718vw;
+  pointer-events: none;
+}
+.ryad:hover {
+  pointer-events: auto;
 }
 .ryad_svg {
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
+  pointer-events: none;
+}
+.ryad_svg path,
+.ryad_svg circle {
+  pointer-events: visiblePainted;
 }
 .ryad_verh {
-  top: -0.242vw;
+  top: 0.8vw;
 }
 .ryad_sered {
   top: 9.992vw;
@@ -455,19 +543,23 @@ section {
   flex-shrink: 0;
   width: 20.323vw;
   height: 29.194vw;
+  overflow: hidden;
 }
 .arka_fon {
   width: 100%;
 }
 .ledi {
   position: absolute;
-  left: 4.113vw;
+  left: 4.354839vw;
   top: 13.145vw;
   display: block;
-  width: 12.097vw;
+  width: 11.612903vw;
   height: 16.048vw;
-  background-size: 400% auto;
+  /* 600 px — весь спрайт; 150 px — ровно один кадр. */
+  background-size: 48.387097vw auto;
   background-repeat: no-repeat;
+  --kadr-start: -0.241935vw;
+  background-position: var(--kadr-start) 0;
 }
 .ledi_resnicy {
   background-image: url(../images/sprite_resnicy.svg);
@@ -480,6 +572,8 @@ section {
 }
 .ledi_usiki {
   background-image: url(../images/sprite_usiki.svg);
+  /* У этого SVG собственный отступ от края кадра. */
+  --kadr-start: -0.077903vw;
 }
 
 /* ателье */
@@ -492,6 +586,14 @@ section {
   position: absolute;
   left: 0;
   width: 100%;
+}
+.santimetr img {
+  display: block;
+  width: 100%;
+}
+.santimetr_roz {
+  position: absolute;
+  inset: 0;
 }
 .santimetr_verh {
   top: 0;
@@ -520,11 +622,24 @@ section {
 .korobka {
   width: 13.548vw;
   margin: -0.161vw;
-  transition: scale 0.4s ease;
 }
 .krylya {
   width: 27.742vw;
   margin: -0.161vw;
+  flex-shrink: 0;
+  height: 30.565vw;
+  overflow: hidden;
+}
+.krylya_lenta {
+  display: flex;
+  flex-direction: column;
+  gap: 2vw;
+}
+.krylya_lenta img {
+  display: block;
+  width: 100%;
+  height: 30.565vw;
+  object-fit: fill;
 }
 
 /* спирали и листья с вопросами */
@@ -576,7 +691,6 @@ section {
 }
 .vopros {
   perspective: 64.516vw;
-  cursor: pointer;
 }
 .vopros_karta {
   position: relative;
@@ -763,9 +877,31 @@ section {
   background-size: 100% 100%;
   pointer-events: none;
 }
-.kokon {
+.kokon_okno {
+  position: relative;
   width: 10.444vw;
+  flex-shrink: 0;
+}
+.kokon {
+  width: 100%;
   transform-origin: 50% 0;
+}
+.plashka {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  width: 16vw;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 5;
+}
+.kokon_okno:hover {
+  z-index: 6;
+}
+.kokon_okno:hover .plashka {
+  opacity: 1;
 }
 .linia {
   position: absolute;
@@ -804,12 +940,8 @@ section {
   position: absolute;
   z-index: 2;
   display: block;
-  cursor: pointer;
 }
-.iskra img {
-  width: 100%;
-  transition: scale 0.3s ease;
-}
+.iskra img { width: 100%; }
 .iskra1 {
   left: 8.629vw;
   top: 20.976vw;
@@ -844,24 +976,33 @@ section {
 /* подвал */
 .podval {
   position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: 8.065vw;
   height: 10.403vw;
-  padding: 2.903vw 0 0 10.726vw;
   background-color: #93e2fa;
 }
-.imya {
-  position: relative;
+.imena {
+  position: absolute;
+  inset: 0;
   z-index: 1;
-  font-size: 2.581vw;
-  line-height: 2.419vw;
-  color: #ff92ba;
-  text-transform: uppercase;
 }
+
+.imya {
+  position: absolute;
+  top: 2.0vw;
+  font-family: "TT Milks Script", "Kurale", cursive;
+  font-size: 3.05vw;
+  line-height: 0.96;
+  color: #ff92ba;
+  text-align: left;
+  white-space: nowrap;
+}
+.imya1 { left: 10.4vw; }
+.imya2 { left: 34vw; }
+.imya3 { left: 53.4vw; }
+.imya4 { left: 75.7vw; }
+
 .babochka_polet {
   position: absolute;
-  left: 7.661vw;
+  left: -4.2055vw;
   top: 1.371vw;
   z-index: 2;
   width: 8.411vw;
