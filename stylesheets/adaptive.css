@@ -117,7 +117,7 @@
   75%, 100% { translate: var(--konec) 0; }
 }
 
-/* Телефон: меняем только то, что отличается от планшета */
+/* Телефон */
 @media screen and (max-width: 767px) {
   .polosa:nth-child(n + 7), .listok3, .listok4,
   .arka:nth-child(2), .arka:nth-child(3), .kokon_okno:nth-child(2) {
